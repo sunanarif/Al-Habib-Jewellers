@@ -7,3 +7,9 @@ export const getAllProducts=async()=>{
     })
     return data.json()
 }
+export const getFeaureProducts=async()=>{
+  const data = await fetch(`${baseUrl}/featureProudts`, {
+        cache: 'no-store'
+    })
+    return data.json()
+}
