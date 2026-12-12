@@ -3,6 +3,7 @@ import { authClient } from '@/lib/auth-client';
 import { Eye, EyeSlash } from '@gravity-ui/icons';
 import { Button, Checkbox, Description, FieldError, Form, Input, Label, TextField } from '@heroui/react';
 import { useState } from 'react';
+import { FcGoogle } from 'react-icons/fc';
 
 
 const SingUpPage = () => {
@@ -20,6 +21,12 @@ const SingUpPage = () => {
       alert(error.message)
     }
   };
+
+  const signUp = async () => {
+        const data = await authClient.signIn.social({
+            provider: "google",
+        });
+    };
 
   return (
     <Form className="flex w-96 flex-col gap-4 bg-white shadow-2xl p-6 rounded-2xl my-[50%]" onSubmit={onSubmit} >
@@ -95,13 +102,25 @@ const SingUpPage = () => {
         <Description>Must be at least 8 characters with 1 uppercase and 1 number</Description>
         <FieldError />
       </TextField>
-      <div className="w-full ">
-        <Button type="submit" className={'w-full'}>
-          <Checkbox />
-          Submit
-        </Button>
-
-      </div>
+       {/* {errorMsg && <p className="text-sm text-red-500">{errorMsg}</p>} */}
+      
+                      <Button type="submit" className="w-full">Sign Up</Button>
+      
+                      <div className="flex items-center gap-3">
+                          <div className="h-px flex-1 bg-gray-200" />
+                          <span className="text-sm text-gray-500">or</span>
+                          <div className="h-px flex-1 bg-gray-200" />
+                      </div>
+      
+                      <Button
+                          type="button"
+                          variant="outline"
+                          className="w-full"
+                          onClick={signUp}
+                      >
+                          <FcGoogle />
+                          Continue with Google
+                      </Button>
     </Form>
   );
 

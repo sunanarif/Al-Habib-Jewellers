@@ -21,17 +21,17 @@ export default function Navbar() {
 
   const { data: session } = authClient.useSession()
 
-  console.log(session)
+  // console.log(session)
   const user = session?.user
 
-  console.log(user)
+  // console.log(user)
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLink = <>
 
     <Link href={'/'}>Home</Link>
-    <Link href={'/all-product'}>All Product</Link>
+    <Link href={'/products'}>All Product</Link>
 
   </>
 
@@ -48,8 +48,8 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg ">
-      <header className="flex h-16 items-center justify-between  bg-[#BBB8BB]">
+    <nav className="sticky top-0 z-40 w-full  ">
+      <header className="flex h-16 items-center justify-between ">
         <div className="flex items-center gap-4 mx-6">
           <button
             className="md:hidden"
